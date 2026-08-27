@@ -57,6 +57,14 @@ type NifiClient interface {
 	UpdateRegistryClient(entity nigoapi.FlowRegistryClientEntity) (*nigoapi.FlowRegistryClientEntity, error)
 	RemoveRegistryClient(entity nigoapi.FlowRegistryClientEntity) error
 
+	// Controller service func
+	GetControllerService(id string) (*nigoapi.ControllerServiceEntity, error)
+	CreateControllerService(entity nigoapi.ControllerServiceEntity) (*nigoapi.ControllerServiceEntity, error)
+	CreateProcessGroupControllerService(entity nigoapi.ControllerServiceEntity, pgId string) (*nigoapi.ControllerServiceEntity, error)
+	UpdateControllerService(entity nigoapi.ControllerServiceEntity) (*nigoapi.ControllerServiceEntity, error)
+	UpdateControllerServiceRunStatus(id string, entity nigoapi.ControllerServiceRunStatusEntity) (*nigoapi.ControllerServiceEntity, error)
+	RemoveControllerService(entity nigoapi.ControllerServiceEntity) error
+
 	// Flow client func
 	GetFlow(id string) (*nigoapi.ProcessGroupFlowEntity, error)
 	UpdateFlowControllerServices(entity nigoapi.ActivateControllerServicesEntity) (*nigoapi.ActivateControllerServicesEntity, error)
