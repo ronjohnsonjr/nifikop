@@ -103,3 +103,7 @@ func (r *NifiResourceSpec) GetConfiguration() (map[string]interface{}, error) {
 func (r *NifiResourceSpec) IsProcessGroup() bool {
 	return r.Type == ResourceProcessGroup
 }
+
+func (r *NifiResourceSpec) IsControllerService() bool {
+	return r.Type == ResourceControllerService
+}

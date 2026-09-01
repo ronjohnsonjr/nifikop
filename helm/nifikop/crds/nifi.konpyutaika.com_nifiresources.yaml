@@ -54,6 +54,7 @@ spec:
               type:
                 enum:
                 - process-group
+                - controller-service
                 type: string
             required:
             - type

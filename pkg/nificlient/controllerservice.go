@@ -18,6 +18,9 @@ func (n *nifiClient) GetControllerService(id string) (*nigoapi.ControllerService
 
 	// Request on Nifi Rest API to get the controller service informations
 	csEntity, rsp, body, err := client.ControllerServicesApi.GetControllerService(context, id, nil)
+	if rsp != nil {
+		defer rsp.Body.Close()
+	}
 
 	if err := errorGetOperation(rsp, body, err, n.log); err != nil {
 		return nil, err
@@ -38,6 +41,9 @@ func (n *nifiClient) CreateControllerService(entity nigoapi.ControllerServiceEnt
 
 	// Request on Nifi Rest API to create the controller service
 	csEntity, rsp, body, err := client.ControllerApi.CreateControllerService(context, entity)
+	if rsp != nil {
+		defer rsp.Body.Close()
+	}
 	if err := errorCreateOperation(rsp, body, err, n.log); err != nil {
 		return nil, err
 	}
@@ -59,6 +65,9 @@ func (n *nifiClient) CreateProcessGroupControllerService(entity nigoapi.Controll
 
 	// Request on Nifi Rest API to create the controller service in the process group
 	csEntity, rsp, body, err := client.ProcessGroupsApi.CreateControllerService1(context, entity, pgId)
+	if rsp != nil {
+		defer rsp.Body.Close()
+	}
 	if err := errorCreateOperation(rsp, body, err, n.log); err != nil {
 		return nil, err
 	}
@@ -76,6 +85,9 @@ func (n *nifiClient) UpdateControllerService(entity nigoapi.ControllerServiceEnt
 
 	// Request on Nifi Rest API to update the controller service
 	csEntity, rsp, body, err := client.ControllerServicesApi.UpdateControllerService(context, entity, entity.Id)
+	if rsp != nil {
+		defer rsp.Body.Close()
+	}
 	if err := errorUpdateOperation(rsp, body, err, n.log); err != nil {
 		return nil, err
 	}
@@ -97,6 +109,9 @@ func (n *nifiClient) UpdateControllerServiceRunStatus(id string,
 
 	// Request on Nifi Rest API to update the controller service run status
 	csEntity, rsp, body, err := client.ControllerServicesApi.UpdateRunStatus2(context, entity, id)
+	if rsp != nil {
+		defer rsp.Body.Close()
+	}
 	if err := errorUpdateOperation(rsp, body, err, n.log); err != nil {
 		return nil, err
 	}
@@ -117,6 +132,9 @@ func (n *nifiClient) RemoveControllerService(entity nigoapi.ControllerServiceEnt
 		&nigoapi.ControllerServicesApiRemoveControllerServiceOpts{
 			Version: optional.NewInterface(strconv.FormatInt(*entity.Revision.Version, 10)),
 		})
+	if rsp != nil {
+		defer rsp.Body.Close()
+	}
 
 	return errorDeleteOperation(rsp, body, err, n.log)
 }

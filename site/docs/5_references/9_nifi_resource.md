@@ -6,6 +6,39 @@ sidebar_label: NiFi Resource
 
 `NifiResource` is the Schema for multiple the NiFi APIs to create different resources.
 
+Controller services can be managed at controller scope, or inside a process group when
+`parentProcessGroupID` or `parentProcessGroupRef` is set. A controller service is created
+disabled, configured, and then enabled when `configuration.state` is `ENABLED` (the default).
+
+```yaml
+apiVersion: nifi.konpyutaika.com/v1alpha1
+kind: NifiResource
+metadata:
+  name: ado-oauth2-token-provider
+  namespace: nifikop
+spec:
+  clusterRef:
+    name: nc
+    namespace: nifikop
+  type: controller-service
+  displayName: ADO OAuth2 Token Provider
+  configuration:
+    type: org.apache.nifi.oauth2.StandardOauth2AccessTokenProvider
+    bundle:
+      group: org.apache.nifi
+      artifact: nifi-oauth2-provider-nar
+      version: 2.5.0
+    state: ENABLED
+    properties:
+      Authorization Server URL: https://login.microsoftonline.com/example/oauth2/v2.0/token
+      Grant Type: client_credentials
+```
+
+`configuration.type` is required. `configuration.bundle`, `configuration.comments`, and
+`configuration.properties` are optional. Use `configuration.state: DISABLED` to leave a
+service disabled. Do not put client secrets or other sensitive values in
+`configuration.properties`; secret-property references require a separate design.
+
 ```yaml
 apiVersion: nifi.konpyutaika.com/v1alpha1
 kind: NifiResource
@@ -59,7 +92,7 @@ spec:
 |parentProcessGroupID|string|the UUID of the parent process group where you want to deploy your resource, if not set deploy at root level (is not used for all types of resource). |No| - |
 |parentProcessGroupRef|[ResourceReference](#resourcereference)|the reference to the parent process group where you want to deploy your resource, if not set deploy at root level (is not used for all types of resource). |No| - |
 |displayName|string|the name of the resource (if not set, the name of the CR will be used). |No| - |
-|Configuration|[RawExtension](https://pkg.go.dev/k8s.io/apimachinery/pkg/runtime#RawExtension)|the configuration of the resource (e.g. the process group configuration). |No| - |
+|Configuration|[RawExtension](https://pkg.go.dev/k8s.io/apimachinery/pkg/runtime#RawExtension)|the configuration of the resource (e.g. the process group or controller service configuration). |No| - |
 
 ## NifiResourceStatus
 
@@ -77,7 +110,7 @@ spec:
 |ResourceProcessor|processor|indicates that the resource created is a `processor`. **(not implemented)**|
 |ResourceFunnel|funnel|indicates that the resource created is a `funnel`. **(not implemented)**|
 |ResourceProcessGroup|process-group|indicates that the resource created is a `process group`.|
-|ResourceControllerService|controller-service|indicates that the resource created is a `controller service`. **(not implemented)**|
+|ResourceControllerService|controller-service|indicates that the resource created is a `controller service`.|
 
 ## ResourceReference
 

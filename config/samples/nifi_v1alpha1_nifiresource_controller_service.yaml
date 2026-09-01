@@ -1,0 +1,22 @@
+apiVersion: nifi.konpyutaika.com/v1alpha1
+kind: NifiResource
+metadata:
+  name: ado-oauth2-token-provider
+  namespace: nifikop
+spec:
+  clusterRef:
+    name: nc
+    namespace: nifikop
+  type: controller-service
+  displayName: ADO OAuth2 Token Provider
+  configuration:
+    type: org.apache.nifi.oauth2.StandardOauth2AccessTokenProvider
+    bundle:
+      group: org.apache.nifi
+      artifact: nifi-oauth2-provider-nar
+      version: 2.5.0
+    state: ENABLED
+    comments: Managed by nifikop
+    properties:
+      Authorization Server URL: https://login.microsoftonline.com/example/oauth2/v2.0/token
+      Grant Type: client_credentials

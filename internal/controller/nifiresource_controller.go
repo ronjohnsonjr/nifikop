@@ -34,6 +34,7 @@ import (
 	"github.com/banzaicloud/k8s-objectmatcher/patch"
 	v1 "github.com/konpyutaika/nifikop/api/v1"
 	"github.com/konpyutaika/nifikop/api/v1alpha1"
+	"github.com/konpyutaika/nifikop/pkg/clientwrappers/controllerservice"
 	"github.com/konpyutaika/nifikop/pkg/clientwrappers/processgroup"
 	"github.com/konpyutaika/nifikop/pkg/k8sutil"
 	"github.com/konpyutaika/nifikop/pkg/nificlient/config"
@@ -391,6 +392,10 @@ func (r *NifiResourceReconciler) existResource(resource *v1alpha1.NifiResource,
 		if exist, err = processgroup.ExistProcessGroup(resource, config); err != nil {
 			return exist, err
 		}
+	} else if resource.Spec.IsControllerService() {
+		if exist, err = controllerservice.ExistControllerService(resource, config); err != nil {
+			return exist, err
+		}
 	}
 
 	return exist, nil
@@ -403,6 +408,10 @@ func (r *NifiResourceReconciler) createResource(resource *v1alpha1.NifiResource,
 
 	if resource.Spec.IsProcessGroup() {
 		if status, err = processgroup.CreateProcessGroup(resource, config, parentProcessGroupId); err != nil {
+			return status, err
+		}
+	} else if resource.Spec.IsControllerService() {
+		if status, err = controllerservice.CreateControllerService(resource, config, parentProcessGroupId); err != nil {
 			return status, err
 		}
 	}
@@ -419,6 +428,10 @@ func (r *NifiResourceReconciler) syncResource(resource *v1alpha1.NifiResource,
 		if status, err = processgroup.SyncProcessGroup(resource, config, parentProcessGroupId); err != nil {
 			return status, err
 		}
+	} else if resource.Spec.IsControllerService() {
+		if status, err = controllerservice.SyncControllerService(resource, config, parentProcessGroupId); err != nil {
+			return status, err
+		}
 	}
 
 	return status, nil
@@ -430,6 +443,10 @@ func (r *NifiResourceReconciler) removeResource(resource *v1alpha1.NifiResource,
 
 	if resource.Spec.IsProcessGroup() {
 		if err = processgroup.RemoveProcessGroup(resource, config); err != nil {
+			return err
+		}
+	} else if resource.Spec.IsControllerService() {
+		if err := controllerservice.RemoveControllerService(resource, config); err != nil {
 			return err
 		}
 	}

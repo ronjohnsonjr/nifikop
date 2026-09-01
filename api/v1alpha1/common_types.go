@@ -502,7 +502,7 @@ const (
 )
 
 // Change the list to {"input-port","output-port","processor","funnel","process-group","controller-service"} when all the type are available
-// +kubebuilder:validation:Enum={"process-group"}
+// +kubebuilder:validation:Enum={"process-group","controller-service"}
 type ResourceType string
 
 const (
